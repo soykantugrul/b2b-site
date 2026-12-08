@@ -87,9 +87,35 @@ Panelde girilen kargo firması / takip no `SIPARIS.KARGO_FIRMASI` (20 kr.), `KAR
 - **Ajan (önerilen):** ofis PC'sinde çalışan servis Firebird'e yerelden bağlanır, değişiklikleri sitenin `/api/senkron/*` uçlarına HTTPS ile gönderir, `senkron_kuyrugu`ndaki işleri çekip Wolvox'a yazar. İstekler API anahtarı + ofis sabit IP kontrolü ile kabul edilir.
 - **Doğrudan:** site, ofis sabit IP'si üzerinden Firebird 3050 portuna bağlanır. Hostingde PHP `pdo_firebird` eklentisi ve modem/güvenlik duvarında yalnızca hosting IP'sine açık port gerekir.
 
-## 4. Doğrulanacaklar (gerçek veriyle)
-1. `STOK_FIYAT.ALIS_SATIS` ve `FIYAT_NO` değerleri, fiyatlarda KDV durumu
-2. `STOKHR.KPB_GMIK/KPB_CMIK` ile stok miktarının Wolvox ekranıyla aynı çıkması
-3. `CARIHR.ISLEM_TURU` kod listesi
-4. `SIPARIS.SIPARIS_TURU` (alınan/verilen) değeri ve `SIPARIS_DURUM_TANIM` kayıtları
-5. Cari kodu ve sipariş no sayaç kuralı
+## 4. Gerçek veriyle doğrulanan bilgiler (08.12.2026, salt okuma)
+
+**Fiyatlar**
+- `STOK_FIYAT.ALIS_SATIS`: 1 = alış, 2 = satış. `FIYAT_NO` 1–4 (Satış Fiyatı 1–4). `KPB_MI`: 1 = TL, 2 = döviz. `TANIMI` alanı tutarsız, **her zaman `FIYAT_NO` kullanılır**.
+- 1110 stoğun yalnızca ~26'sında Satış Fiyatı 1 var; 1069 stokta sadece Alış Fiyatı 1 var.
+- `CARI.STOK_FIYATI`: carilerin tamamına yakını 1 (Satış Fiyatı 1).
+
+**Stok**
+- `STOK.WEBDE_GORUNSUN` hiçbir üründe işaretli değil → sitede yayın seçimi panelden yapılır (`wolvox_stoklar` → `urunler`).
+- Tüm stoklarda `DOVIZ_KULLAN = 1`.
+- Miktar: `SUM(COALESCE(KPB_GMIK,0) - COALESCE(KPB_CMIK,0))`. `MIKTARI` her zaman pozitiftir, yön `TUTAR_TURU` ile (1 giriş, 0 çıkış). `SUM(MIKTARI)` **yanlış** sonuç verir.
+- Birçok üründe stok eksi → sitede ≤ 0 ise "Tükendi" gösterilir (ayar ile "eksi stokta satışa izin ver" açılabilir).
+
+**Cari**
+- Bakiye: `SUM(KPB_BTUT) - SUM(KPB_ATUT)` (`SILINDI = 0`).
+- `CARIHR.ISLEM_TURU` (Wolvox ekranından çıkarım): 1 açılış/devir, 3 kasa tahsilat-ödeme, 4 banka/kredi kartı, 5 borç dekontu, 7 çek/senet, 9 fatura (`ENTEGRASYON = FTO_<FATURA.BLKODU>`), 12 virman/mahsup.
+- `CARI_DOVIZ` boş (kredi limiti tanımlı değil), `STOK_ISKONTO*` boş, carilerde iskonto tanımlı değil → **limit ve iskontolar sitede yönetilir**.
+- Cari kodu: `FATURAFISSAYAC` `WOLVOX_CR`, önek `CRS` + 5 hane; sayaç `SAYAC_CR_1_GEN` (son: CRS00348). Yeni cari: `'CRS' || LPAD(GEN_ID(SAYAC_CR_1_GEN,1),5,'0')`.
+
+**Sipariş**
+- `SIPARIS_TURU`: 1 = alınan sipariş (ASP), 2 = verilen (VSP). Site siparişleri **1** ile yazılır.
+- `SIPARIS_DURUM_TANIM`: 1 Beklemede, 5 Onaylandı, 2 Muhasebelendi, 6 Kısmi muhasebelendi, 3 Arşiv, 4 İptal.
+- Sipariş no: `ASP` + 5 hane, sayaç `SAYAC_ASP_34_GEN` (değeri yazmadan önce son ASP numarasıyla karşılaştırılacak).
+- `SOURCE_APP` boş kullanılıyor; site siparişleri `SOURCE_APP = 'WEB'` ile işaretlenir.
+
+### Site durumu → Wolvox `SIPARIS_DURUMU`
+| Site | Wolvox |
+|---|---|
+| beklemede | 1 Beklemede |
+| onaylandi, hazirlaniyor, kargolandi, kargoda, teslim_edildi | 5 Onaylandı (kargo bilgisi `KARGO_*` alanlarında) |
+| iptal | 4 İptal |
+| iade | Wolvox'ta iade faturası ile yönetilir |
