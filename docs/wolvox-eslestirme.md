@@ -93,6 +93,7 @@ Panelde girilen kargo firması / takip no `SIPARIS.KARGO_FIRMASI` (20 kr.), `KAR
 - `STOK_FIYAT.ALIS_SATIS`: 1 = alış, 2 = satış. `FIYAT_NO` 1–4 (Satış Fiyatı 1–4). `KPB_MI`: 1 = TL, 2 = döviz. `TANIMI` alanı tutarsız, **her zaman `FIYAT_NO` kullanılır**.
 - 1110 stoğun yalnızca ~26'sında Satış Fiyatı 1 var; 1069 stokta sadece Alış Fiyatı 1 var.
 - `CARI.STOK_FIYATI`: carilerin tamamına yakını 1 (Satış Fiyatı 1).
+- **Karar (08.12.2026):** Site fiyatları yalnızca Wolvox satış fiyatlarından gelir. Satış fiyatları Wolvox'ta girilir; satış fiyatı olmayan ürün panelde yayınlanamaz ("Fiyatı yok" uyarısı).
 
 **Stok**
 - `STOK.WEBDE_GORUNSUN` hiçbir üründe işaretli değil → sitede yayın seçimi panelden yapılır (`wolvox_stoklar` → `urunler`).
