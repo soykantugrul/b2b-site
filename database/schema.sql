@@ -424,7 +424,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- Başlangıç verileri
 INSERT INTO uyelik_tipleri (ad, fiyat_no, onay_gerekli, odeme_yontemleri) VALUES
  ('Son kullanıcı', 1, 0, 'kart,havale,kapida'),
- ('Bayi',          2, 1, 'cari,kart,havale');
+ ('Bayi',          1, 1, 'cari,kart,havale');
 INSERT INTO ayarlar (anahtar, deger) VALUES
  ('site_modu','b2b'), ('tema','klasik'), ('tema_renk','0'),
  ('senkron_yontemi','ajan'), ('senkron_aralik_dk','5');
