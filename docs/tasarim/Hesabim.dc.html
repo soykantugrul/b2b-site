@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hesabım</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8FF}
+a{color:#4327D9;text-decoration:none}a:hover{color:#2E17A8}
+button{font-family:inherit}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #EEE9FB;white-space:nowrap}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B1340; background: #FAF8FF; min-height: 100vh">
+<header style="background: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #1B1340"><span style="width: 44px; height: 44px; border-radius: 12px; background: #5B3DF5; display: grid; place-items: center; color: #FFFFFF; font-family: Poppins; font-weight: 800; transform: rotate(-6deg)">[L]</span><span style="font-family: Poppins; font-weight: 800; font-size: 22px">[FİRMA]<span style="color: #FF5A36">.</span></span></a>
+<div style="display: flex; gap: 10px; align-items: center"><a href="Main.dc.html" style="font-weight: 700; padding: 12px 14px; border-radius: 12px; background: #F1EDFF">Mağaza</a><a href="Odeme.dc.html" style="font-weight: 800; color: #1B1340; padding: 12px 16px; border-radius: 12px; background: #FF5A36">Sepet (2)</a></div>
+</div>
+</header>
+
+<section style="background: #1B1340; color: #FFFFFF; position: relative; overflow: hidden">
+<span aria-hidden="true" style="position: absolute; right: 120px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: #5B3DF5"></span>
+<span aria-hidden="true" style="position: absolute; right: 40px; bottom: -50px; width: 130px; height: 130px; border-radius: 34px; background: #FFC531; transform: rotate(18deg)"></span>
+<div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 28px 24px 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="width: 64px; height: 64px; border-radius: 20px; background: #FF5A36; color: #1B1340; display: grid; place-items: center; font-family: Poppins; font-weight: 800; font-size: 24px">[AB]</span>
+<div><h1 style="margin: 0; font-family: Poppins; font-size: 28px">[Firma unvanı]</h1><span style="font-size: 14px; color: #C9C2EC">Cari kodu [CARİ-KOD] · <span style="background: #FFC531; color: #1B1340; font-weight: 800; padding: 2px 8px; border-radius: 8px; font-size: 12px">BAYİ</span> · Son senkron [TARİH SAAT]</span></div>
+</div>
+<nav aria-label="Hesap menüsü" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{ t.go }}" style="height: 48px; padding: 0 18px; border: none; border-radius: 14px 14px 0 0; background: {{ t.bg }}; color: {{ t.fg }}; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{ t.c }}"></span>{{ t.label }}</button>
+</sc-for>
+</nav>
+</div>
+</section>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 28px 24px 64px; display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{ tOzet }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+<div style="background: {{ k.bg }}; color: {{ k.fg }}; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden">
+<span aria-hidden="true" style="position: absolute; right: -24px; bottom: -24px; width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.22)"></span>
+<span style="font-size: 13px; font-weight: 700; opacity: 0.9">{{ k.t }}</span><strong style="font-family: Poppins; font-size: 30px">{{ k.v }}</strong><span style="font-size: 12px; font-weight: 600">{{ k.d }}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 480px; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Poppins; font-size: 20px">Son siparişler</h2>
+<sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid #EEE9FB"><div><strong>{{ o.no }}</strong><div style="font-size: 13px; color: #6B6390">[GG.AA.YYYY] · [N] ürün</div></div><span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 10px; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.status }}</span><strong style="color: #4327D9">[TUTAR] ₺</strong></div>
+</sc-for>
+</div>
+<div style="flex: 1 1 280px; background: #FFC531; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: Poppins; font-size: 20px">Hızlı işlemler</h2>
+<a href="#" style="background: #FFFFFF; color: #1B1340; padding: 14px; border-radius: 14px; font-weight: 700">Ekstre indir (PDF)</a>
+<a href="#" style="background: #FFFFFF; color: #1B1340; padding: 14px; border-radius: 14px; font-weight: 700">Hızlı sipariş (stok kodu ile)</a>
+<a href="#" style="background: #FFFFFF; color: #1B1340; padding: 14px; border-radius: 14px; font-weight: 700">Önceki siparişi tekrarla</a>
+<a href="#" style="background: #1B1340; color: #FFFFFF; padding: 14px; border-radius: 14px; font-weight: 700">Ödeme bildir</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ tCari }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<form style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="b1" style="font-size: 13px; font-weight: 700">Başlangıç</label><input id="b1" type="date" style="height: 46px; border: 2px solid #E6E1F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="b2" style="font-size: 13px; font-weight: 700">Bitiş</label><input id="b2" type="date" style="height: 46px; border: 2px solid #E6E1F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="b3" style="font-size: 13px; font-weight: 700">İşlem türü</label><select id="b3" style="height: 50px; border: 2px solid #E6E1F7; border-radius: 12px; padding: 0 12px; font-family: inherit; min-width: 170px"><option>Tümü</option><option>Fatura</option><option>Tahsilat</option><option>İade</option><option>Açılış</option></select></div>
+<button type="submit" style="height: 50px; padding: 0 22px; border: none; background: #5B3DF5; color: #FFFFFF; border-radius: 12px; font-weight: 800">Filtrele</button>
+<button type="button" style="height: 50px; padding: 0 18px; border: none; background: #E6F8F2; color: #0B5C47; border-radius: 12px; font-weight: 800; margin-left: auto">Excel</button>
+<button type="button" style="height: 50px; padding: 0 18px; border: none; background: #FFE8F1; color: #8E1446; border-radius: 12px; font-weight: 800">PDF ekstre</button>
+</form>
+<div style="background: #FFFFFF; border-radius: 20px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px">
+<thead style="background: #F1EDFF; font-size: 13px; color: #3D3566"><tr><th>Tarih</th><th>Evrak no</th><th>Tür</th><th>Açıklama</th><th>Vade</th><th style="text-align: right">Borç</th><th style="text-align: right">Alacak</th><th style="text-align: right">Bakiye</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+<tr><td>[GG.AA.YYYY]</td><td style="font-weight: 600">{{ r.no }}</td><td><span style="font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.type }}</span></td><td style="color: #6B6390">{{ r.desc }}</td><td style="color: #6B6390">[GG.AA.YYYY]</td><td style="text-align: right; color: #B3261E; font-weight: 600">{{ r.debt }}</td><td style="text-align: right; color: #0B7A5D; font-weight: 600">{{ r.credit }}</td><td style="text-align: right; font-weight: 700">[TUTAR] ₺</td></tr>
+</sc-for>
+</tbody>
+<tfoot><tr style="background: #1B1340; color: #FFFFFF; font-weight: 700"><td colspan="5">Dönem toplamı</td><td style="text-align: right">[TUTAR] ₺</td><td style="text-align: right">[TUTAR] ₺</td><td style="text-align: right; color: #FFC531">[TUTAR] ₺</td></tr></tfoot>
+</table>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ tSip }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+<div><strong style="font-family: Poppins; font-size: 18px">Sipariş {{ o.no }}</strong><div style="font-size: 13px; color: #6B6390">[GG.AA.YYYY SS:DD] · [N] ürün · <strong style="color: #4327D9">[TUTAR] ₺</strong></div></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><span style="font-size: 13px; background: #E5F3FE; color: #0A4A7A; padding: 7px 12px; border-radius: 10px; font-weight: 700">Kargo takip: {{ o.cargo }}</span><a href="#" style="font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 10px; background: #F1EDFF">Detay</a></div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ o.track }}" as="s" hint-placeholder-count="6">
+<li style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: {{ s.fg }}"><span style="height: 8px; border-radius: 4px; background: {{ s.bar }}"></span>{{ s.label }}</li>
+</sc-for>
+</ol>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ tAdres }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 20px; border-top: 6px solid #5B3DF5; display: flex; flex-direction: column; gap: 6px"><strong>Merkez ofis · Varsayılan</strong><span style="font-size: 14px; color: #3D3566">[Adres], [İlçe] / [İl]</span><a href="#" style="font-weight: 700; font-size: 13px; margin-top: 6px">Düzenle</a></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 20px; border-top: 6px solid #13B98F; display: flex; flex-direction: column; gap: 6px"><strong>Depo</strong><span style="font-size: 14px; color: #3D3566">[Adres], [İlçe] / [İl]</span><a href="#" style="font-weight: 700; font-size: 13px; margin-top: 6px">Düzenle</a></div>
+<button type="button" style="border: 3px dashed #D8D0F5; background: transparent; border-radius: 22px; min-height: 130px; font-weight: 800; color: #4327D9; cursor: pointer">+ Yeni adres</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ tBilgi }}" hint-placeholder-val="{{ false }}">
+<form style="background: #FFFFFF; border-radius: 22px; padding: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: 860px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="u1" style="font-size: 13px; font-weight: 700">Yetkili adı</label><input id="u1" type="text" style="height: 48px; border: 2px solid #E6E1F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="u2" style="font-size: 13px; font-weight: 700">E-posta</label><input id="u2" type="email" style="height: 48px; border: 2px solid #E6E1F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="u3" style="font-size: 13px; font-weight: 700">Telefon</label><input id="u3" type="tel" style="height: 48px; border: 2px solid #E6E1F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="u4" style="font-size: 13px; font-weight: 700">Yeni şifre</label><input id="u4" type="password" style="height: 48px; border: 2px solid #E6E1F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<button type="button" style="height: 50px; border: none; background: #5B3DF5; color: #FFFFFF; border-radius: 12px; font-weight: 800; align-self: end">Kaydet</button>
+</form>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 0 }; }
+  renderVals() {
+    const t = this.state.tab;
+    const defs = [['Hesap özeti', '#FFC531'], ['Cari hareketler', '#13B98F'], ['Siparişlerim', '#FF5A36'], ['Adreslerim', '#1E9BF0'], ['Kullanıcı bilgileri', '#F0438A']];
+    const steps = ['Beklemede', 'Onaylandı', 'Hazırlanıyor', 'Kargolandı', 'Kargoda', 'Teslim edildi'];
+    const track = (n) => steps.map((label, i) => ({ label, bar: i <= n ? ['#FFC531', '#5B3DF5', '#5B3DF5', '#1E9BF0', '#1E9BF0', '#13B98F'][n] : '#EEE9FB', fg: i <= n ? '#1B1340' : '#9C95BD' }));
+    const F = { type: 'Fatura', bg: '#FFE4DE', fg: '#9B2A12', debt: '[TUTAR] ₺', credit: '' };
+    const T = { type: 'Tahsilat', bg: '#DDF5EC', fg: '#0B5C47', debt: '', credit: '[TUTAR] ₺' };
+    const I = { type: 'İade', bg: '#FFF1C7', fg: '#6B4700', debt: '', credit: '[TUTAR] ₺' };
+    return {
+      tabs: defs.map(([label, c], i) => ({ label, c, go: () => this.setState({ tab: i }), bg: i === t ? '#FAF8FF' : 'rgba(255,255,255,0.1)', fg: i === t ? '#1B1340' : '#FFFFFF' })),
+      tOzet: t === 0, tCari: t === 1, tSip: t === 2, tAdres: t === 3, tBilgi: t === 4,
+      kpis: [
+        { t: 'Güncel bakiye', v: '[TUTAR] ₺', d: 'Borç', bg: '#5B3DF5', fg: '#FFFFFF' },
+        { t: 'Kullanılabilir limit', v: '[TUTAR] ₺', d: 'Limit: [TUTAR] ₺', bg: '#13B98F', fg: '#06231B' },
+        { t: 'Vadesi gelen', v: '[TUTAR] ₺', d: '[GG.AA.YYYY] tarihinde', bg: '#FF5A36', fg: '#1B1340' },
+        { t: 'Cari iskonto oranı', v: '%[ORAN]', d: 'Tüm ürünlerde', bg: '#F0438A', fg: '#2A0716' }
+      ],
+      orders: [
+        { no: '#W1048', status: 'Kargoda', bg: '#E5F3FE', fg: '#0A4A7A', cargo: '[TAKİP NO]', track: track(4) },
+        { no: '#W1047', status: 'Hazırlanıyor', bg: '#F1EDFF', fg: '#4327D9', cargo: '—', track: track(2) },
+        { no: '#W1046', status: 'Teslim edildi', bg: '#DDF5EC', fg: '#0B5C47', cargo: '[TAKİP NO]', track: track(5) }
+      ],
+      rows: [
+        { ...F, no: 'FTR-[NO]', desc: 'Web siparişi #W1048' }, { ...T, no: 'THS-[NO]', desc: 'Havale / EFT' },
+        { ...F, no: 'FTR-[NO]', desc: 'Web siparişi #W1047' }, { ...I, no: 'IAD-[NO]', desc: 'İade faturası' },
+        { ...T, no: 'THS-[NO]', desc: 'Kredi kartı' }, { ...F, no: 'FTR-[NO]', desc: 'Satış faturası' },
+        { ...T, no: 'THS-[NO]', desc: 'Çek' }, { type: 'Açılış', bg: '#EEE9FB', fg: '#3D3566', no: 'AÇL-[NO]', desc: 'Devir bakiyesi', debt: '[TUTAR] ₺', credit: '' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Panel: Gösterge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F3FC}
+a{color:#4327D9;text-decoration:none}a:hover{color:#2E17A8}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B1340; background: #F5F3FC; min-height: 100vh">
+<header style="background: #1B1340; color: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 12px; background: #5B3DF5; display: grid; place-items: center; font-family: Poppins; font-weight: 800; transform: rotate(-6deg)">[L]</span><span style="font-family: Poppins; font-weight: 800; font-size: 19px">[FİRMA]<span style="color: #FFC531">.</span> <span style="font-weight: 600; color: #C9C2EC; font-size: 14px">Yönetim</span></span></div>
+<form style="flex: 1 1 320px; min-width: 0"><label for="gs" style="position: absolute; left: -9999px">Panelde ara</label><input id="gs" type="search" placeholder="Sipariş no, ürün, cari kodu ara" style="width: 100%; box-sizing: border-box; height: 44px; border: none; border-radius: 12px; background: #2B2160; color: #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 14px"></form>
+<span style="display: flex; align-items: center; gap: 8px; background: #13B98F; color: #06231B; padding: 8px 12px; border-radius: 12px; font-size: 13px; font-weight: 800"><span style="width: 8px; height: 8px; border-radius: 4px; background: #06231B"></span>Wolvox senkron · [SAAT]</span>
+<button type="button" aria-label="Bildirimler" style="position: relative; width: 44px; height: 44px; border: none; border-radius: 12px; background: #2B2160; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"></path></svg><span style="position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 5px; background: #FF5A36"></span></button>
+<a href="Main.dc.html" style="height: 44px; padding: 0 14px; border-radius: 12px; background: #FFC531; color: #1B1340; font-weight: 800; font-size: 13px; display: flex; align-items: center">Siteyi gör ↗</a>
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #F0438A; color: #2A0716; display: grid; place-items: center; font-weight: 800">[AY]</span>
+</div>
+<nav aria-label="Panel menüsü" style="border-top: 1px solid #2B2160"><div style="max-width: 1400px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
+<a href="{{ n.href }}" style="height: 42px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; background: {{ n.bg }}; color: {{ n.fg }}"><span style="width: 24px; height: 24px; border-radius: 8px; background: {{ n.ibg }}; color: {{ n.ifg }}; display: grid; place-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="{{ n.icon }}"></path></svg></span>{{ n.label }}<sc-if value="{{ n.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background: #FF5A36; color: #1B1340; border-radius: 10px; padding: 1px 7px; font-size: 11px; font-weight: 800">{{ n.badge }}</span></sc-if></a>
+</sc-for>
+</div></nav>
+</header>
+
+<main style="max-width: 1400px; margin: 0 auto; padding: 26px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><h1 style="margin: 0; font-family: Poppins; font-size: 28px">Günaydın, [Ad]</h1><p style="margin: 4px 0 0; color: #6B6390; font-size: 14px">[Tarih] · Site modu: <strong style="color: #4327D9">B2B</strong> · Tema: <strong style="color: #4327D9">[Tema adı]</strong></p></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="PanelUrunler.dc.html" style="background: #1E9BF0; color: #04223A; padding: 12px 16px; border-radius: 12px; font-weight: 800; font-size: 14px">+ Ürün ekle</a><a href="PanelSiparisler.dc.html" style="background: #FF5A36; color: #1B1340; padding: 12px 16px; border-radius: 12px; font-weight: 800; font-size: 14px">Siparişleri gör</a></div>
+</div>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
+<a href="{{ k.href }}" style="background: {{ k.bg }}; color: {{ k.fg }}; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden">
+<span aria-hidden="true" style="position: absolute; right: -22px; top: -22px; width: 96px; height: 96px; border-radius: 28px; background: rgba(255,255,255,0.22); transform: rotate(18deg)"></span>
+<span style="font-size: 13px; font-weight: 700">{{ k.t }}</span><strong style="font-family: Poppins; font-size: 32px">[N]</strong><span style="font-size: 12px; font-weight: 700">{{ k.d }} →</span></a>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 560px; min-width: 0; background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px"><h2 style="margin: 0; font-family: Poppins; font-size: 19px">Satış grafiği</h2>
+<div style="display: flex; gap: 6px; background: #F1EDFF; padding: 4px; border-radius: 12px"><span style="padding: 8px 12px; border-radius: 9px; background: #5B3DF5; color: #FFFFFF; font-size: 13px; font-weight: 700">Hafta</span><span style="padding: 8px 12px; font-size: 13px; font-weight: 700">Ay</span><span style="padding: 8px 12px; font-size: 13px; font-weight: 700">Yıl</span></div></div>
+<div style="height: 230px; display: flex; align-items: flex-end; gap: 14px; padding: 0 4px; border-bottom: 2px solid #EEE9FB">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="7"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 100%; height: {{ b.h }}; border-radius: 10px 10px 4px 4px; background: {{ b.c }}"></span></div></sc-for>
+</div>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #6B6390; padding: 0 4px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="7"><span style="flex: 1; text-align: center">{{ b.d }}</span></sc-for></div>
+<span style="font-size: 12px; color: #6B6390">Örnek yerleşim: gerçek satış verisi siparişlerden çizilir.</span>
+</div>
+<div style="flex: 1 1 300px; background: #1B1340; color: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Poppins; font-size: 19px">Wolvox senkron günlüğü</h2>
+<sc-for list="{{ logs }}" as="l" hint-placeholder-count="5">
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px"><span style="width: 26px; height: 26px; border-radius: 8px; background: {{ l.c }}; color: #1B1340; display: grid; place-items: center; font-weight: 800; flex: none">{{ l.m }}</span><div><strong>{{ l.t }}</strong><div style="color: #C9C2EC">[SAAT] · {{ l.d }}</div></div></div>
+</sc-for>
+<a href="PanelAyarlar.dc.html" style="margin-top: auto; background: #FFC531; color: #1B1340; padding: 11px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 14px">Şimdi senkronla</a>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid #FF5A36">
+<h2 style="margin: 0; font-family: Poppins; font-size: 18px">Onay bekleyen siparişler</h2>
+<sc-for list="{{ pend }}" as="p" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid #EEE9FB; font-size: 14px"><div><strong>{{ p }}</strong><div style="font-size: 12px; color: #6B6390">[Müşteri] · [TUTAR] ₺</div></div><a href="PanelSiparisler.dc.html" style="background: #FFE4DE; color: #9B2A12; padding: 8px 12px; border-radius: 10px; font-weight: 800; font-size: 12px">Onayla</a></div></sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid #13B98F">
+<h2 style="margin: 0; font-family: Poppins; font-size: 18px">Yeni üye başvuruları</h2>
+<sc-for list="{{ apps }}" as="a" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid #EEE9FB; font-size: 14px"><div><strong>[Firma / ad]</strong><div style="font-size: 12px; color: #6B6390">{{ a.type }} · [GG.AA.YYYY]</div></div><a href="PanelUyeler.dc.html" style="background: #DDF5EC; color: #0B5C47; padding: 8px 12px; border-radius: 10px; font-weight: 800; font-size: 12px">İncele</a></div></sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid #FFC531">
+<h2 style="margin: 0; font-family: Poppins; font-size: 18px">Kritik stok</h2>
+<sc-for list="{{ low }}" as="s" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid #EEE9FB; font-size: 14px"><div><strong>[Ürün adı]</strong><div style="font-size: 12px; color: #6B6390">{{ s.code }}</div></div><span style="background: {{ s.bg }}; color: {{ s.fg }}; padding: 6px 10px; border-radius: 10px; font-weight: 800; font-size: 12px">{{ s.q }}</span></div></sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ACTIVE = 'Gösterge';
+    const NAV = [
+      ['Gösterge', 'PanelGosterge.dc.html', '#5B3DF5', '#FFFFFF', 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z', ''],
+      ['Ürünler', 'PanelUrunler.dc.html', '#1E9BF0', '#04223A', 'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7', ''],
+      ['Siparişler', 'PanelSiparisler.dc.html', '#FF5A36', '#1B1340', 'M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6', '[N]'],
+      ['Üyeler ve cariler', 'PanelUyeler.dc.html', '#13B98F', '#06231B', 'M9 11a4 4 0 1 0 0-.1M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-.1M22 20c0-3-2-5-5-5', '[N]'],
+      ['Fiyat ve iskonto', 'PanelUyeler.dc.html', '#FFC531', '#1B1340', 'M20 12l-8 8-9-9V4h7zM7.5 7.5h.01', ''],
+      ['Kampanyalar', 'PanelGosterge.dc.html', '#F0438A', '#2A0716', 'M3 11l15-6v14L3 13zM7 13v5h3', ''],
+      ['Ayarlar', 'PanelAyarlar.dc.html', '#FFFFFF', '#1B1340', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', '']
+    ];
+    const nav = NAV.map(([label, href, c, on, icon, badge]) => { const a = label === ACTIVE; return { label, href, icon, badge, hasBadge: !!badge, bg: a ? c : 'transparent', fg: a ? on : '#E4DFFA', ibg: a ? on : c, ifg: a ? c : on }; });
+
+    return {
+      nav,
+      kpis: [
+        { t: 'Bugünkü siparişler', d: 'Tümü', bg: '#5B3DF5', fg: '#FFFFFF', href: 'PanelSiparisler.dc.html' },
+        { t: 'Onay bekleyen', d: 'Onayla', bg: '#FF5A36', fg: '#1B1340', href: 'PanelSiparisler.dc.html' },
+        { t: 'Kargoya verilecek', d: 'Hazırla', bg: '#1E9BF0', fg: '#04223A', href: 'PanelSiparisler.dc.html' },
+        { t: 'Yeni üye başvurusu', d: 'İncele', bg: '#13B98F', fg: '#06231B', href: 'PanelUyeler.dc.html' },
+        { t: 'Kritik stok', d: 'Ürünler', bg: '#FFC531', fg: '#1B1340', href: 'PanelUrunler.dc.html' }
+      ],
+      bars: [['Pzt', '38%'], ['Sal', '55%'], ['Çar', '47%'], ['Per', '72%'], ['Cum', '64%'], ['Cmt', '86%'], ['Paz', '30%']].map(([d, h], i) => ({ d, h, c: ['#5B3DF5', '#FF5A36', '#FFC531', '#13B98F', '#F0438A', '#1E9BF0', '#7B61FF'][i] })),
+      logs: [
+        { t: 'Stok ve fiyat alındı', d: '[N] kayıt', c: '#13B98F', m: '✓' },
+        { t: 'Sipariş #W1048 Wolvox\'a yazıldı', d: 'Sipariş fişi', c: '#13B98F', m: '✓' },
+        { t: 'Yeni cari açıldı', d: '[CARİ-KOD]', c: '#1E9BF0', m: '+' },
+        { t: 'Cari hareketler alındı', d: '[N] kayıt', c: '#13B98F', m: '✓' },
+        { t: 'Bağlantı yeniden denendi', d: 'Zaman aşımı', c: '#FFC531', m: '!' }
+      ],
+      pend: ['#W1049', '#W1050', '#W1051', '#W1052'],
+      apps: [{ type: 'Bayi' }, { type: 'Bireysel' }, { type: 'Bayi' }, { type: 'Bayi' }],
+      low: [['STK-0003', '[N] adet', '#FFF1C7', '#6B4700'], ['STK-0006', 'Tükendi', '#FFE4DE', '#9B2A12'], ['STK-0011', '[N] adet', '#FFF1C7', '#6B4700'], ['WEB-0002', 'Tükendi', '#FFE4DE', '#9B2A12']].map(([code, q, bg, fg]) => ({ code, q, bg, fg }))
+    };
+  }
+}
+</script>
+</body>
+</html>

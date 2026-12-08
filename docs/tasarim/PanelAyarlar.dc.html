@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Panel: Ayarlar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Nunito:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F3FC}
+a{color:#5B3DF5;text-decoration:none}a:hover{color:#2E17A8}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B1340; background: #F5F3FC; min-height: 100vh; ">
+<header style="background: #1B1340; color: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 12px; background: #5B3DF5; display: grid; place-items: center; font-family: Poppins; font-weight: 800; transform: rotate(-6deg)">[L]</span><span style="font-family: Poppins; font-weight: 800; font-size: 19px">[FİRMA]<span style="color: #FFC531">.</span> <span style="font-weight: 600; color: #C9C2EC; font-size: 14px">Yönetim</span></span></div>
+<form style="flex: 1 1 320px; min-width: 0"><label for="gs" style="position: absolute; left: -9999px">Panelde ara</label><input id="gs" type="search" placeholder="Sipariş no, ürün, cari kodu ara" style="width: 100%; box-sizing: border-box; height: 44px; border: none; border-radius: 12px; background: #2B2160; color: #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 14px"></form>
+<span style="display: flex; align-items: center; gap: 8px; background: #13B98F; color: #06231B; padding: 8px 12px; border-radius: 12px; font-size: 13px; font-weight: 800"><span style="width: 8px; height: 8px; border-radius: 4px; background: #06231B"></span>Wolvox senkron · [SAAT]</span>
+<button type="button" aria-label="Bildirimler" style="position: relative; width: 44px; height: 44px; border: none; border-radius: 12px; background: #2B2160; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"></path></svg><span style="position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 5px; background: #FF5A36"></span></button>
+<a href="Main.dc.html" style="height: 44px; padding: 0 14px; border-radius: 12px; background: #FFC531; color: #1B1340; font-weight: 800; font-size: 13px; display: flex; align-items: center">Siteyi gör ↗</a>
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #F0438A; color: #2A0716; display: grid; place-items: center; font-weight: 800">[AY]</span>
+</div>
+<nav aria-label="Panel menüsü" style="border-top: 1px solid #2B2160"><div style="max-width: 1400px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
+<a href="{{ n.href }}" style="height: 42px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; background: {{ n.bg }}; color: {{ n.fg }}"><span style="width: 24px; height: 24px; border-radius: 8px; background: {{ n.ibg }}; color: {{ n.ifg }}; display: grid; place-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="{{ n.icon }}"></path></svg></span>{{ n.label }}<sc-if value="{{ n.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background: #FF5A36; color: #1B1340; border-radius: 10px; padding: 1px 7px; font-size: 11px; font-weight: 800">{{ n.badge }}</span></sc-if></a>
+</sc-for>
+</div></nav>
+</header>
+
+<main style="max-width: 1400px; margin: 0 auto; padding: 26px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><div><h1 style="margin: 0; font-family: Poppins; font-size: 28px">Ayarlar</h1><p style="margin: 6px 0 0; font-size: 14px; color: #6B6390">Site modu, tema, Wolvox senkronu, ödeme, kargo ve bildirimler.</p></div><button type="button" style="height: 48px; padding: 0 22px; border: none; border-radius: 14px; background: #5B3DF5; color: #FFFFFF; font-weight: 800">Tüm ayarları kaydet</button></div>
+<nav aria-label="Ayar bölümleri" style="display: flex; flex-wrap: wrap; gap: 8px; background: #FFFFFF; padding: 8px; border-radius: 16px">
+<a href="#mod" style="padding: 10px 14px; border-radius: 12px; background: #5B3DF5; color: #FFFFFF; font-weight: 800; font-size: 14px">Site modu</a>
+<a href="#tema" style="padding: 10px 14px; border-radius: 12px; background: #FFE8F1; color: #8E1446; font-weight: 800; font-size: 14px">Tema</a>
+<a href="#senkron" style="padding: 10px 14px; border-radius: 12px; background: #DDF5EC; color: #0B5C47; font-weight: 800; font-size: 14px">Wolvox senkronu</a>
+<a href="#odeme" style="padding: 10px 14px; border-radius: 12px; background: #FFF1C7; color: #6B4700; font-weight: 800; font-size: 14px">Ödeme</a>
+<a href="#kargo" style="padding: 10px 14px; border-radius: 12px; background: #E5F3FE; color: #0A4A7A; font-weight: 800; font-size: 14px">Kargo</a>
+<a href="#bildirim" style="padding: 10px 14px; border-radius: 12px; background: #FFE4DE; color: #9B2A12; font-weight: 800; font-size: 14px">Bildirimler</a>
+</nav>
+
+<section id="mod" style="border-top: 6px solid #5B3DF5; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Poppins; font-size: 20px">Site modu</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+<button type="button" onClick="{{ m.pick }}" style="text-align: left; padding: 16px; border-radius: 10px; border: 2px solid {{ m.border }}; background: {{ m.bg }}; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<strong style="font-size: 15px; color: #1B1340">{{ m.title }}</strong>
+<span style="font-size: 13px; color: #6B6390; line-height: 1.45">{{ m.desc }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section id="tema" style="border-top: 6px solid #F0438A; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+<h2 style="margin: 0; font-family: Poppins; font-size: 20px">Tema</h2>
+<span style="font-size: 13px; color: #6B6390">Seçili: <strong style="color: #1B1340">{{ themeName }} · {{ paletteName }}</strong></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{ themes }}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{ t.pick }}" style="text-align: left; padding: 12px; border-radius: 10px; border: 2px solid {{ t.border }}; background: #FFFFFF; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 4px">
+<strong style="font-size: 14px; color: #1B1340">{{ t.name }}</strong>
+<span style="font-size: 12px; color: #6B6390; line-height: 1.4">{{ t.desc }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">Renk seçeneği</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ palettes }}" as="p" hint-placeholder-count="5">
+<button type="button" onClick="{{ p.pick }}" style="display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 10px; border: 2px solid {{ p.border }}; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; color: #1B1340; cursor: pointer">
+<span style="display: flex"><span style="width: 22px; height: 28px; border-radius: 6px 0 0 6px; background: {{ p.c1 }}"></span><span style="width: 22px; height: 28px; background: {{ p.c2 }}"></span><span style="width: 22px; height: 28px; border-radius: 0 6px 6px 0; background: {{ p.c3 }}; box-shadow: inset 0 0 0 1px #EEE9FB"></span></span>{{ p.name }}</button>
+</sc-for>
+</div>
+</div>
+
+<div aria-label="Tema önizleme" style="border: 1px solid #EEE9FB; border-radius: 20px; overflow: hidden; background: {{ pv.bg }}; font-family: {{ pv.font }}">
+<div style="background: {{ pv.headBg }}; color: {{ pv.headFg }}; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-direction: {{ pv.headDir }}; border-bottom: 1px solid {{ pv.line }}">
+<strong style="font-size: 18px; letter-spacing: {{ pv.logoTrack }}">[LOGO]</strong>
+<div style="display: flex; gap: 18px; font-size: 13px; font-weight: 600"><span>Yeni ürünler</span><span>Kampanyalar</span><span>Kategoriler</span></div>
+<span style="background: {{ pv.accent }}; color: {{ pv.onAccent }}; padding: 8px 14px; border-radius: {{ pv.radius }}; font-size: 13px; font-weight: 700">Sepet (0)</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: {{ pv.heroBg }}; color: {{ pv.heroFg }}; border-radius: {{ pv.radius }}; padding: 28px; min-height: {{ pv.heroH }}; display: flex; flex-direction: column; justify-content: center; align-items: {{ pv.heroAlign }}; gap: 8px">
+<strong style="font-size: 24px">[Kampanya başlığı]</strong>
+<span style="font-size: 13px; opacity: 0.85">[Kısa açıklama]</span>
+<span style="margin-top: 6px; background: {{ pv.accent }}; color: {{ pv.onAccent }}; padding: 10px 18px; border-radius: {{ pv.radius }}; font-size: 13px; font-weight: 700">Ürünleri incele</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat({{ pv.cols }}, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ pvCards }}" as="c" hint-placeholder-count="4">
+<div style="background: {{ pv.card }}; border: {{ pv.cardBorder }}; border-radius: {{ pv.radius }}; box-shadow: {{ pv.shadow }}; overflow: hidden">
+<div style="aspect-ratio: {{ pv.ratio }}; background: {{ pv.img }}"></div>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; color: {{ pv.text }}">
+<span style="font-size: 12px; font-weight: 600">[Ürün adı]</span>
+<span style="font-size: 14px; font-weight: 700; color: {{ pv.price }}">[FİYAT] ₺</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" style="height: 44px; padding: 0 18px; border: none; background: #5B3DF5; color: #FFFFFF; border-radius: 12px; font-weight: 600; font-family: inherit">Temayı uygula</button>
+<button type="button" style="height: 44px; padding: 0 18px; border: 1px solid #E0D9F7; background: #FFFFFF; border-radius: 12px; font-weight: 600; font-family: inherit">Logo ve favicon yükle</button>
+</div>
+</section>
+
+<section id="senkron" style="border-top: 6px solid #13B98F; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Poppins; font-size: 20px">Wolvox senkronu</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<sc-for list="{{ syncs }}" as="s" hint-placeholder-count="2">
+<button type="button" onClick="{{ s.pick }}" style="text-align: left; padding: 16px; border-radius: 10px; border: 2px solid {{ s.border }}; background: {{ s.bg }}; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<strong style="font-size: 15px; color: #1B1340">{{ s.title }}</strong>
+<span style="font-size: 13px; color: #6B6390; line-height: 1.45">{{ s.desc }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="wip" style="font-size: 13px; font-weight: 600">Ofis sabit IP</label><input id="wip" type="text" placeholder="[IP ADRESİ]" style="height: 44px; border: 1px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="wport" style="font-size: 13px; font-weight: 600">Firebird port</label><input id="wport" type="text" placeholder="3050" style="height: 44px; border: 1px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="wdb" style="font-size: 13px; font-weight: 600">Veritabanı yolu</label><input id="wdb" type="text" placeholder="[C:\...\WOLVOX.FDB]" style="height: 44px; border: 1px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="wper" style="font-size: 13px; font-weight: 600">Senkron sıklığı</label><select id="wper" style="height: 46px; border: 1px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"><option>5 dakikada bir</option><option>15 dakikada bir</option><option>Saatte bir</option></select></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<label style="display: flex; align-items: center; gap: 10px"><input type="checkbox" checked style="width: 18px; height: 18px">Onaylanan siparişleri Wolvox'a sipariş olarak yaz</label>
+<label style="display: flex; align-items: center; gap: 10px"><input type="checkbox" checked style="width: 18px; height: 18px">Onaylanan yeni üyeleri Wolvox'a cari olarak aç</label>
+<label style="display: flex; align-items: center; gap: 10px"><input type="checkbox" checked style="width: 18px; height: 18px">Stok, fiyat, cari bakiye ve hareketleri Wolvox'tan al</label>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: #6B6390">
+<button type="button" style="height: 44px; padding: 0 18px; border: 1px solid #E0D9F7; background: #FFFFFF; border-radius: 12px; font-weight: 600; font-family: inherit; color: #1B1340">Bağlantıyı test et</button>
+<span>Son senkron: [TARİH SAAT] · Durum: <strong style="color: #13B98F">Başarılı</strong></span>
+</div>
+</section>
+<section id="odeme" style="border-top: 6px solid #FFC531; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Poppins; font-size: 20px">Ödeme</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="pos" style="font-size: 13px; font-weight: 700">Sanal POS sağlayıcısı</label><select id="pos" style="height: 46px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"><option>[Banka / ödeme kuruluşu]</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="mid" style="font-size: 13px; font-weight: 700">Mağaza no</label><input id="mid" type="text" style="height: 44px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="iban" style="font-size: 13px; font-weight: 700">Havale IBAN</label><input id="iban" type="text" placeholder="TR.." style="height: 44px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="mt" style="font-size: 13px; font-weight: 700">En fazla taksit</label><select id="mt" style="height: 46px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"><option>Tek çekim</option><option>3</option><option>6</option><option>9</option><option>12</option></select></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 700">
+<label style="display: flex; gap: 6px; align-items: center; background: #FFF6D6; padding: 9px 12px; border-radius: 10px"><input type="checkbox" checked>Cari hesaba (bayiler)</label>
+<label style="display: flex; gap: 6px; align-items: center; background: #F1EDFF; padding: 9px 12px; border-radius: 10px"><input type="checkbox" checked>Kredi kartı</label>
+<label style="display: flex; gap: 6px; align-items: center; background: #DDF5EC; padding: 9px 12px; border-radius: 10px"><input type="checkbox" checked>Havale / EFT</label>
+<label style="display: flex; gap: 6px; align-items: center; background: #FFE8F1; padding: 9px 12px; border-radius: 10px"><input type="checkbox">Kapıda ödeme</label>
+</div>
+</section>
+<section id="kargo" style="border-top: 6px solid #1E9BF0; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Poppins; font-size: 20px">Kargo</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="kf1" style="font-size: 13px; font-weight: 700">Kargo firmaları</label><input id="kf1" type="text" placeholder="[Firma 1], [Firma 2]" style="height: 44px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ucr" style="font-size: 13px; font-weight: 700">Ücretsiz kargo limiti</label><input id="ucr" type="text" placeholder="[TUTAR] ₺" style="height: 44px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="kuc" style="font-size: 13px; font-weight: 700">Sabit kargo ücreti</label><input id="kuc" type="text" placeholder="[TUTAR] ₺" style="height: 44px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="tlink" style="font-size: 13px; font-weight: 700">Takip linki şablonu</label><input id="tlink" type="text" placeholder="https://…/takip?no={TAKIPNO}" style="height: 44px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 12px; font-family: inherit"></div>
+</div>
+</section>
+<section id="bildirim" style="border-top: 6px solid #FF5A36; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Poppins; font-size: 20px">Bildirimler</h2>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 14px">
+<thead style="background: #F1EDFF"><tr><th style="text-align: left; padding: 10px 12px">Olay</th><th style="padding: 10px 12px">E-posta</th><th style="padding: 10px 12px">SMS</th><th style="padding: 10px 12px">Yöneticiye</th></tr></thead>
+<tbody>
+<tr><td style="padding: 10px 12px; border-bottom: 1px solid #EEE9FB">Sipariş alındı</td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" checked aria-label="E-posta"></td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" aria-label="SMS"></td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" checked aria-label="Yönetici"></td></tr>
+<tr><td style="padding: 10px 12px; border-bottom: 1px solid #EEE9FB">Sipariş durumu değişti</td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" checked aria-label="E-posta"></td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" checked aria-label="SMS"></td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" aria-label="Yönetici"></td></tr>
+<tr><td style="padding: 10px 12px; border-bottom: 1px solid #EEE9FB">Kargoya verildi (takip no ile)</td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" checked aria-label="E-posta"></td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" checked aria-label="SMS"></td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" aria-label="Yönetici"></td></tr>
+<tr><td style="padding: 10px 12px; border-bottom: 1px solid #EEE9FB">Yeni üye başvurusu</td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" aria-label="E-posta"></td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" aria-label="SMS"></td><td style="text-align: center; border-bottom: 1px solid #EEE9FB"><input type="checkbox" checked aria-label="Yönetici"></td></tr>
+<tr><td style="padding: 10px 12px">Senkron hatası</td><td style="text-align: center"><input type="checkbox" aria-label="E-posta"></td><td style="text-align: center"><input type="checkbox" aria-label="SMS"></td><td style="text-align: center"><input type="checkbox" checked aria-label="Yönetici"></td></tr>
+</tbody></table></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'b2b', sync: 'mysql', theme: 0, pal: 0 }; }
+  renderVals() {
+    const ACTIVE = 'Ayarlar';
+    const NAV = [
+      ['Gösterge', 'PanelGosterge.dc.html', '#5B3DF5', '#FFFFFF', 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z', ''],
+      ['Ürünler', 'PanelUrunler.dc.html', '#1E9BF0', '#04223A', 'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7', ''],
+      ['Siparişler', 'PanelSiparisler.dc.html', '#FF5A36', '#1B1340', 'M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6', '[N]'],
+      ['Üyeler ve cariler', 'PanelUyeler.dc.html', '#13B98F', '#06231B', 'M9 11a4 4 0 1 0 0-.1M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-.1M22 20c0-3-2-5-5-5', '[N]'],
+      ['Fiyat ve iskonto', 'PanelUyeler.dc.html', '#FFC531', '#1B1340', 'M20 12l-8 8-9-9V4h7zM7.5 7.5h.01', ''],
+      ['Kampanyalar', 'PanelGosterge.dc.html', '#F0438A', '#2A0716', 'M3 11l15-6v14L3 13zM7 13v5h3', ''],
+      ['Ayarlar', 'PanelAyarlar.dc.html', '#FFFFFF', '#1B1340', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', '']
+    ];
+    const nav = NAV.map(([label, href, c, on, icon, badge]) => { const a = label === ACTIVE; return { label, href, icon, badge, hasBadge: !!badge, bg: a ? c : 'transparent', fg: a ? on : '#E4DFFA', ibg: a ? on : c, ifg: a ? c : on }; });
+
+    const T = [
+      { name: 'Klasik', desc: 'Koyu üst menü, 4 sütun ürün', font: 'Inter, sans-serif', radius: '8px', cols: 4, ratio: '1 / 1', headDir: 'row', heroAlign: 'flex-start', heroH: '150px', logoTrack: '0', darkHead: true, shadow: 'none', border: true,
+        p: [['Lacivert', '#1B1340', '#5B3DF5', '#F1EDFF'], ['Bordo', '#3A1018', '#9E2A3A', '#FAF6F5'], ['Orman', '#14281D', '#2D7A4B', '#F5F8F5'], ['Antrasit', '#1F2226', '#D9822B', '#F7F7F6'], ['Mor', '#221636', '#6A3FB5', '#F7F5FB']] },
+      { name: 'Modern', desc: 'Yuvarlak köşeler, gölgeli kartlar', font: 'Poppins, sans-serif', radius: '16px', cols: 4, ratio: '4 / 5', headDir: 'row', heroAlign: 'flex-start', heroH: '170px', logoTrack: '0', darkHead: false, shadow: '0 6px 18px rgba(16,24,40,0.08)', border: false,
+        p: [['Okyanus', '#0F3D5E', '#0E8BB5', '#F2F7FA'], ['Mercan', '#5A1E16', '#E0573C', '#FFF7F4'], ['Nane', '#0E3B33', '#14A37F', '#F1FAF7'], ['Lavanta', '#2E2350', '#7C5CE0', '#F6F4FD'], ['Gün batımı', '#4A2A05', '#E8901A', '#FFF9F0']] },
+      { name: 'Minimal', desc: 'Beyaz zemin, ince çizgiler, geniş boşluk', font: 'IBM Plex Sans, sans-serif', radius: '0px', cols: 4, ratio: '3 / 4', headDir: 'row', heroAlign: 'center', heroH: '160px', logoTrack: '0.2em', darkHead: false, shadow: 'none', border: true,
+        p: [['Siyah-beyaz', '#111111', '#111111', '#FFFFFF'], ['Kum', '#3B3024', '#8C6A43', '#FBF8F3'], ['Gri mavi', '#1E2A36', '#4A6B8A', '#F8FAFB'], ['Zeytin', '#2B2E1A', '#6B7B2C', '#FAFAF5'], ['Kiremit', '#3A1D12', '#B5532E', '#FCF8F5']] },
+      { name: 'Kurumsal B2B', desc: 'Yoğun liste, 5 sütun, hızlı sipariş', font: 'Inter, sans-serif', radius: '4px', cols: 5, ratio: '4 / 3', headDir: 'row', heroAlign: 'flex-start', heroH: '110px', logoTrack: '0', darkHead: true, shadow: 'none', border: true,
+        p: [['Çelik mavi', '#0B2545', '#13315C', '#EEF2F6'], ['Petrol', '#08323A', '#0A6E7D', '#EEF5F6'], ['Grafit', '#202428', '#3E6A9E', '#F1F2F4'], ['Turuncu vurgu', '#1C1C1E', '#E06A00', '#F4F4F5'], ['Yeşil vurgu', '#12261C', '#1C7C45', '#F0F4F1']] },
+      { name: 'Vitrin', desc: 'Büyük görseller, ortalı logo, 3 sütun', font: 'Playfair Display, serif', radius: '2px', cols: 3, ratio: '4 / 5', headDir: 'row', heroAlign: 'center', heroH: '200px', logoTrack: '0.08em', darkHead: false, shadow: 'none', border: false,
+        p: [['Altın', '#2A2118', '#B08A4E', '#FBF8F2'], ['Gül kurusu', '#3D2327', '#B76E79', '#FCF6F6'], ['Gece', '#121826', '#C9A45C', '#F6F5F1'], ['Adaçayı', '#23302A', '#7C9A86', '#F6F8F5'], ['Şarap', '#2B0F17', '#7E2436', '#FAF5F5']] }
+    ];
+    const st = this.state;
+    const th = T[st.theme];
+    const [pn, dark, acc, ground] = th.p[st.pal];
+    const pv = {
+      font: th.font, radius: th.radius, cols: th.cols, ratio: th.ratio, headDir: th.headDir, heroAlign: th.heroAlign, heroH: th.heroH, logoTrack: th.logoTrack,
+      bg: ground, headBg: th.darkHead ? dark : '#FFFFFF', headFg: th.darkHead ? '#FFFFFF' : dark, line: th.darkHead ? dark : '#EEE9FB',
+      accent: acc, onAccent: '#FFFFFF', heroBg: th.darkHead ? '#E4E8EE' : dark, heroFg: th.darkHead ? dark : '#FFFFFF',
+      card: '#FFFFFF', cardBorder: th.border ? '1px solid #EEE9FB' : 'none', shadow: th.shadow, img: '#E9ECEF', text: dark, price: acc
+    };
+    const card = (on) => on ? '#5B3DF5' : '#EEE9FB';
+    return {
+      nav,
+      modes: [
+        { k: 'b2b', title: 'B2B modu (kapalı site)', desc: 'Site giriş ekranıyla açılır. Ürünleri ve fiyatları yalnızca onaylı üyeler görür.' },
+        { k: 'open', title: 'Açık mod (herkese açık mağaza)', desc: 'Herkes gezip alışveriş yapar. Giriş yapan üyeler kendi fiyat ve iskontolarını görür.' }
+      ].map((m) => ({ ...m, border: card(st.mode === m.k), bg: st.mode === m.k ? '#F6F3FF' : '#FFFFFF', pick: () => this.setState({ mode: m.k }) })),
+      syncs: [
+        { k: 'mysql', title: 'Ofis bilgisayarından MySQL aktarımı (önerilen)', desc: 'Ofisteki senkron servisi Wolvox verilerini sitenin MySQL veritabanına gönderir. Firebird portu internete açılmaz.' },
+        { k: 'direct', title: 'Doğrudan Firebird bağlantısı', desc: 'Site, ofisin sabit IP adresi üzerinden Wolvox veritabanına bağlanır. Hostingde Firebird PHP eklentisi gerekir.' }
+      ].map((s) => ({ ...s, border: card(st.sync === s.k), bg: st.sync === s.k ? '#F6F3FF' : '#FFFFFF', pick: () => this.setState({ sync: s.k }) })),
+      themes: T.map((t, i) => ({ name: t.name, desc: t.desc, border: card(st.theme === i), pick: () => this.setState({ theme: i, pal: 0 }) })),
+      palettes: th.p.map(([n, c1, c2, c3], i) => ({ name: n, c1, c2, c3, border: card(st.pal === i), pick: () => this.setState({ pal: i }) })),
+      themeName: th.name, paletteName: pn, pv,
+      pvCards: Array.from({ length: th.cols }, (_, i) => ({ i }))
+    };
+  }
+}
+</script>
+</body>
+</html>

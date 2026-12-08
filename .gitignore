@@ -1,0 +1,8 @@
+# Gizli ayarlar ve yerel dosyalar
+.env
+config/config.local.php
+/vendor/
+/storage/logs/*
+/public/uploads/*
+!.gitkeep
+.DS_Store

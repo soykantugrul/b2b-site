@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Panel: Üyeler, cariler, fiyat ve iskonto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F3FC}
+a{color:#4327D9;text-decoration:none}a:hover{color:#2E17A8}
+button{font-family:inherit}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #EEE9FB;white-space:nowrap}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B1340; background: #F5F3FC; min-height: 100vh">
+<header style="background: #1B1340; color: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 12px; background: #5B3DF5; display: grid; place-items: center; font-family: Poppins; font-weight: 800; transform: rotate(-6deg)">[L]</span><span style="font-family: Poppins; font-weight: 800; font-size: 19px">[FİRMA]<span style="color: #FFC531">.</span> <span style="font-weight: 600; color: #C9C2EC; font-size: 14px">Yönetim</span></span></div>
+<form style="flex: 1 1 320px; min-width: 0"><label for="gs" style="position: absolute; left: -9999px">Panelde ara</label><input id="gs" type="search" placeholder="Sipariş no, ürün, cari kodu ara" style="width: 100%; box-sizing: border-box; height: 44px; border: none; border-radius: 12px; background: #2B2160; color: #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 14px"></form>
+<span style="display: flex; align-items: center; gap: 8px; background: #13B98F; color: #06231B; padding: 8px 12px; border-radius: 12px; font-size: 13px; font-weight: 800"><span style="width: 8px; height: 8px; border-radius: 4px; background: #06231B"></span>Wolvox senkron · [SAAT]</span>
+<button type="button" aria-label="Bildirimler" style="position: relative; width: 44px; height: 44px; border: none; border-radius: 12px; background: #2B2160; color: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"></path></svg><span style="position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 5px; background: #FF5A36"></span></button>
+<a href="Main.dc.html" style="height: 44px; padding: 0 14px; border-radius: 12px; background: #FFC531; color: #1B1340; font-weight: 800; font-size: 13px; display: flex; align-items: center">Siteyi gör ↗</a>
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #F0438A; color: #2A0716; display: grid; place-items: center; font-weight: 800">[AY]</span>
+</div>
+<nav aria-label="Panel menüsü" style="border-top: 1px solid #2B2160"><div style="max-width: 1400px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
+<a href="{{ n.href }}" style="height: 42px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; background: {{ n.bg }}; color: {{ n.fg }}"><span style="width: 24px; height: 24px; border-radius: 8px; background: {{ n.ibg }}; color: {{ n.ifg }}; display: grid; place-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="{{ n.icon }}"></path></svg></span>{{ n.label }}<sc-if value="{{ n.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background: #FF5A36; color: #1B1340; border-radius: 10px; padding: 1px 7px; font-size: 11px; font-weight: 800">{{ n.badge }}</span></sc-if></a>
+</sc-for>
+</div></nav>
+</header>
+
+<main style="max-width: 1400px; margin: 0 auto; padding: 26px 24px 56px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div><h1 style="margin: 0; font-family: Poppins; font-size: 28px">Üyeler, cariler, fiyat ve iskonto</h1><p style="margin: 4px 0 0; font-size: 14px; color: #6B6390">Onaylanan üyeler Wolvox'a cari olarak yazılır. Fiyat ve iskonto kuralları siteye anında yansır.</p></div>
+<div role="tablist" style="display: flex; gap: 6px; background: #FFFFFF; padding: 6px; border-radius: 16px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" onClick="{{ t.go }}" style="height: 46px; padding: 0 18px; border: none; border-radius: 12px; background: {{ t.bg }}; color: {{ t.fg }}; font-weight: 800; font-size: 14px; cursor: pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ isMembers }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{ c.pick }}" style="height: 42px; padding: 0 16px; border-radius: 21px; border: 2px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.fg }}; font-weight: 800; font-size: 13px; cursor: pointer">{{ c.label }} · [N]</button>
+</sc-for>
+<button type="button" style="margin-left: auto; height: 42px; padding: 0 16px; border: none; border-radius: 12px; background: #13B98F; color: #06231B; font-weight: 800; font-size: 13px">+ Üye ekle</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border-radius: 20px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead style="background: #F1EDFF; color: #3D3566"><tr><th>Üye / firma</th><th>Cari kodu</th><th>Üyelik tipi</th><th>Fiyat listesi</th><th style="text-align: right">İskonto</th><th style="text-align: right">Bakiye</th><th>Wolvox</th><th>Durum</th></tr></thead>
+<tbody>
+<sc-for list="{{ members }}" as="m" hint-placeholder-count="8">
+<tr style="background: {{ m.rowBg }}">
+<td><button type="button" onClick="{{ m.open }}" style="display: flex; align-items: center; gap: 10px; border: none; background: transparent; cursor: pointer; padding: 0; text-align: left; color: #1B1340"><span style="width: 34px; height: 34px; border-radius: 10px; background: {{ m.av }}; color: #1B1340; display: grid; place-items: center; font-weight: 800; font-size: 12px">{{ m.ini }}</span><span><strong style="display: block">[Firma / ad soyad]</strong><span style="font-size: 12px; color: #6B6390">[e-posta]</span></span></button></td>
+<td style="color: #6B6390">{{ m.code }}</td>
+<td><span style="font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 8px; background: {{ m.tbg }}; color: {{ m.tfg }}">{{ m.type }}</span></td>
+<td>{{ m.list }}</td>
+<td style="text-align: right; font-weight: 700">{{ m.disc }}</td>
+<td style="text-align: right; font-weight: 700">[TUTAR] ₺</td>
+<td style="font-size: 12px; font-weight: 800; color: {{ m.wfg }}">{{ m.w }}</td>
+<td><span style="font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 8px; background: {{ m.sbg }}; color: {{ m.sfg }}">{{ m.status }}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<aside aria-label="Üye detayı" style="flex: 1 1 360px; background: #FFFFFF; border-radius: 20px; overflow: hidden">
+<div style="background: {{ sel.av }}; padding: 20px; display: flex; gap: 14px; align-items: center"><span style="width: 56px; height: 56px; border-radius: 16px; background: #FFFFFF; display: grid; place-items: center; font-family: Poppins; font-weight: 800; font-size: 20px">{{ sel.ini }}</span><div><strong style="font-family: Poppins; font-size: 18px">[Firma / ad soyad]</strong><div style="font-size: 13px; font-weight: 600">{{ sel.code }} · {{ sel.type }}</div></div></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ut" style="font-size: 12px; font-weight: 800">Üyelik tipi</label><select id="ut" style="height: 46px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 10px; font-family: inherit"><option>Bayi</option><option>Son kullanıcı</option><option>Bayi (özel)</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="fl" style="font-size: 12px; font-weight: 800">Fiyat listesi (Wolvox)</label><select id="fl" style="height: 46px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 10px; font-family: inherit"><option>Satış fiyatı 1</option><option>Satış fiyatı 2</option><option>Satış fiyatı 3</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="gi" style="font-size: 12px; font-weight: 800">Genel iskonto %</label><input id="gi" type="text" placeholder="[ORAN]" style="height: 42px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 10px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="kl" style="font-size: 12px; font-weight: 800">Kredi limiti</label><input id="kl" type="text" placeholder="[TUTAR] ₺" style="height: 42px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 10px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="vd" style="font-size: 12px; font-weight: 800">Vade (gün)</label><input id="vd" type="text" placeholder="[N]" style="height: 42px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 10px; font-family: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="tm" style="font-size: 12px; font-weight: 800">Plasiyer</label><select id="tm" style="height: 46px; border: 2px solid #E0D9F7; border-radius: 12px; padding: 0 10px; font-family: inherit"><option>[Plasiyer]</option></select></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 800">İzin verilen ödeme yöntemleri</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 700">
+<label style="display: flex; gap: 6px; align-items: center; background: #FFF6D6; padding: 8px 10px; border-radius: 10px"><input type="checkbox" checked>Cari hesaba</label>
+<label style="display: flex; gap: 6px; align-items: center; background: #F1EDFF; padding: 8px 10px; border-radius: 10px"><input type="checkbox" checked>Kredi kartı</label>
+<label style="display: flex; gap: 6px; align-items: center; background: #DDF5EC; padding: 8px 10px; border-radius: 10px"><input type="checkbox" checked>Havale</label>
+<label style="display: flex; gap: 6px; align-items: center; background: #FFE8F1; padding: 8px 10px; border-radius: 10px"><input type="checkbox">Kapıda</label>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 800">Kategoriye özel iskonto</span>
+<sc-for list="{{ catDisc }}" as="c" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 10px; background: {{ c.bg }}; font-size: 13px; font-weight: 700"><span>{{ c.t }}</span><span>%[ORAN]</span></div></sc-for>
+<button type="button" style="height: 38px; border: 2px dashed #E0D9F7; background: transparent; border-radius: 10px; font-weight: 800; color: #4327D9; font-size: 13px">+ Kategori iskontosu ekle</button>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" style="flex: 1; height: 48px; border: none; background: #5B3DF5; color: #FFFFFF; border-radius: 12px; font-weight: 800">Kaydet</button>
+<button type="button" style="flex: 1; height: 48px; border: none; background: #13B98F; color: #06231B; border-radius: 12px; font-weight: 800">{{ sel.action }}</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPrices }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<div style="background: {{ g.bg }}; color: {{ g.fg }}; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden">
+<span aria-hidden="true" style="position: absolute; right: -20px; bottom: -20px; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,0.25)"></span>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.05em">ÜYELİK TİPİ</span>
+<strong style="font-family: Poppins; font-size: 22px">{{ g.t }}</strong>
+<span style="font-size: 13px; font-weight: 600">Fiyat listesi: {{ g.list }}<br>Varsayılan iskonto: %[ORAN] · [N] üye</span>
+</div>
+</sc-for>
+</section>
+<section style="background: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-family: Poppins; font-size: 20px">İskonto kuralları</h2><button type="button" style="height: 44px; padding: 0 16px; border: none; border-radius: 12px; background: #FFC531; color: #1B1340; font-weight: 800">+ Kural ekle</button></div>
+<p style="margin: 0; font-size: 13px; color: #6B6390">Birden fazla kural uyarsa en yüksek öncelikli olan uygulanır: ürün &gt; kategori &gt; cari &gt; üyelik tipi.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead style="background: #F1EDFF; color: #3D3566"><tr><th>Kapsam</th><th>Hedef</th><th>Uygulanan</th><th style="text-align: right">İskonto</th><th>Min. miktar</th><th>Geçerlilik</th><th>Durum</th></tr></thead>
+<tbody>
+<sc-for list="{{ rules }}" as="r" hint-placeholder-count="6">
+<tr><td><span style="font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 8px; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.scope }}</span></td><td style="font-weight: 700">{{ r.target }}</td><td>{{ r.who }}</td><td style="text-align: right; font-weight: 800; color: #4327D9">%[ORAN]</td><td>{{ r.min }}</td><td style="color: #6B6390">[GG.AA] – [GG.AA]</td><td><span style="font-size: 12px; font-weight: 800; color: #0B7A5D">● Aktif</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 0, f: 'Tümü', sel: 0 }; }
+  renderVals() {
+    const ACTIVE = 'Üyeler ve cariler';
+    const NAV = [
+      ['Gösterge', 'PanelGosterge.dc.html', '#5B3DF5', '#FFFFFF', 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z', ''],
+      ['Ürünler', 'PanelUrunler.dc.html', '#1E9BF0', '#04223A', 'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7', ''],
+      ['Siparişler', 'PanelSiparisler.dc.html', '#FF5A36', '#1B1340', 'M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6', '[N]'],
+      ['Üyeler ve cariler', 'PanelUyeler.dc.html', '#13B98F', '#06231B', 'M9 11a4 4 0 1 0 0-.1M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-.1M22 20c0-3-2-5-5-5', '[N]'],
+      ['Fiyat ve iskonto', 'PanelUyeler.dc.html', '#FFC531', '#1B1340', 'M20 12l-8 8-9-9V4h7zM7.5 7.5h.01', ''],
+      ['Kampanyalar', 'PanelGosterge.dc.html', '#F0438A', '#2A0716', 'M3 11l15-6v14L3 13zM7 13v5h3', ''],
+      ['Ayarlar', 'PanelAyarlar.dc.html', '#FFFFFF', '#1B1340', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', '']
+    ];
+    const nav = NAV.map(([label, href, c, on, icon, badge]) => { const a = label === ACTIVE; return { label, href, icon, badge, hasBadge: !!badge, bg: a ? c : 'transparent', fg: a ? on : '#E4DFFA', ibg: a ? on : c, ifg: a ? c : on }; });
+
+    const s = this.state;
+    const TY = { 'Bayi': ['#FFF1C7', '#6B4700'], 'Son kullanıcı': ['#E5F3FE', '#0A4A7A'] };
+    const ST = { 'Aktif': ['#DDF5EC', '#0B5C47'], 'Onay bekliyor': ['#FFE4DE', '#9B2A12'], 'Pasif': ['#EEE9FB', '#3D3566'] };
+    const av = ['#FFC531', '#7BE3C6', '#FF9C85', '#C9BDFF', '#FF9AC4', '#8ED0FF'];
+    const raw = [
+      ['Bayi', 'Satış fiyatı 2', 'Aktif', 1], ['Son kullanıcı', 'Satış fiyatı 1', 'Aktif', 1], ['Bayi', 'Satış fiyatı 2', 'Onay bekliyor', 0],
+      ['Bayi', 'Satış fiyatı 3', 'Aktif', 1], ['Son kullanıcı', 'Satış fiyatı 1', 'Aktif', 1], ['Bayi', 'Satış fiyatı 2', 'Onay bekliyor', 0],
+      ['Son kullanıcı', 'Satış fiyatı 1', 'Pasif', 1], ['Bayi', 'Satış fiyatı 2', 'Aktif', 1]
+    ];
+    const all = raw.map(([type, list, status, inW], i) => ({
+      i, type, list, status, ini: '[' + String.fromCharCode(65 + i) + ']', av: av[i % 6],
+      code: inW ? '[CARİ-' + (i + 1) + ']' : '—', disc: type === 'Bayi' ? '%[ORAN]' : '—',
+      tbg: TY[type][0], tfg: TY[type][1], sbg: ST[status][0], sfg: ST[status][1],
+      w: inW ? 'Cari açık' : 'Açılacak', wfg: inW ? '#0B7A5D' : '#9B2A12',
+      action: inW ? "Wolvox'tan güncelle" : "Onayla ve Wolvox'ta cari aç",
+      rowBg: s.sel === i ? '#F6F3FF' : '#FFFFFF', open: () => this.setState({ sel: i })
+    }));
+    const filt = { 'Tümü': () => true, 'Bayi': (m) => m.type === 'Bayi', 'Son kullanıcı': (m) => m.type === 'Son kullanıcı', 'Onay bekleyen': (m) => m.status === 'Onay bekliyor', 'Pasif': (m) => m.status === 'Pasif' };
+    const chipC = { 'Tümü': '#1B1340', 'Bayi': '#FFC531', 'Son kullanıcı': '#1E9BF0', 'Onay bekleyen': '#FF5A36', 'Pasif': '#9C95BD' };
+    return {
+      nav,
+      tabs: ['Üyeler ve cariler', 'Fiyat ve iskonto'].map((label, i) => ({ label, go: () => this.setState({ tab: i }), bg: i === s.tab ? (i ? '#FFC531' : '#13B98F') : 'transparent', fg: '#1B1340' })),
+      isMembers: s.tab === 0, isPrices: s.tab === 1,
+      chips: Object.keys(filt).map((k) => { const on = s.f === k; return { label: k, pick: () => this.setState({ f: k }), border: chipC[k], bg: on ? chipC[k] : '#FFFFFF', fg: on ? (k === 'Tümü' ? '#FFFFFF' : '#1B1340') : '#1B1340' }; }),
+      members: all.filter(filt[s.f]), sel: all[s.sel],
+      catDisc: [['[Kategori 1]', '#F1EDFF'], ['[Kategori 2]', '#FFEFEA'], ['[Kategori 3]', '#DDF5EC']].map(([t, bg]) => ({ t, bg })),
+      groups: [
+        { t: 'Son kullanıcı', list: 'Satış fiyatı 1', bg: '#1E9BF0', fg: '#04223A' },
+        { t: 'Bayi', list: 'Satış fiyatı 2', bg: '#FFC531', fg: '#1B1340' },
+        { t: 'Bayi (özel)', list: 'Satış fiyatı 3', bg: '#F0438A', fg: '#2A0716' },
+        { t: 'Misafir (açık mod)', list: 'Satış fiyatı 1', bg: '#13B98F', fg: '#06231B' }
+      ],
+      rules: [
+        ['Cari', '[Firma unvanı]', 'Tüm ürünler', '1', '#FFF1C7', '#6B4700'],
+        ['Kategori', '[Kategori 1]', 'Bayi', '1', '#F1EDFF', '#4327D9'],
+        ['Ürün', 'STK-0004', 'Herkes', '10', '#FFE8F1', '#8E1446'],
+        ['Üyelik tipi', 'Bayi (özel)', 'Tüm ürünler', '1', '#DDF5EC', '#0B5C47'],
+        ['Kategori', '[Kategori 3]', 'Son kullanıcı', '1', '#F1EDFF', '#4327D9'],
+        ['Ürün', 'STK-0007', 'Bayi', '50', '#FFE8F1', '#8E1446']
+      ].map(([scope, target, who, min, bg, fg]) => ({ scope, target, who, min, bg, fg }))
+    };
+  }
+}
+</script>
+</body>
+</html>
